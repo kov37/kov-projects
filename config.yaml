@@ -1,0 +1,33 @@
+ollama:
+  host: "http://localhost:11434"
+  model: "llama3.1:8b"
+  temperature: 0.7
+  context_window: 128000
+
+# Use LangChain for better tool calling (recommended for llama3.1)
+use_langchain: true
+
+security:
+  auto_approve_safe: true
+  auto_approve_moderate: true
+  sandbox_mode: false
+  sandbox_directory: null
+  max_file_size: 10485760
+  command_timeout: 30
+  blocked_commands:
+    - "rm -rf /"
+    - "sudo rm -rf"
+    - "mkfs"
+    - "dd if="
+    - "> /dev/sda"
+
+logging:
+  level: "INFO"
+  file: "logs/kov.log"
+  max_size: 10485760
+  backup_count: 5
+
+ui:
+  theme: "monokai"
+  show_token_count: false
+  streaming: true
